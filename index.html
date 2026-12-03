@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>My Accounts</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px system-ui,Roboto,sans-serif;background:#f3f5f7;color:#17212b;padding-bottom:24px}
+header{background:#0f766e;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+header h1{font-size:19px;flex:1;overflow-wrap:anywhere}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:8px 11px;font-size:14px}
+main{padding:14px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.muted{color:#66737f;font-size:13px}
+.amt{font-weight:700;white-space:nowrap}
+.pos{color:#15803d}.neg{color:#b91c1c}.tra{color:#1d4ed8}
+.total{background:#0f766e;color:#fff;text-align:center}
+.total b{display:block;font-size:30px;margin-top:4px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+button.btn{border:0;border-radius:10px;padding:13px 8px;font-size:15px;font-weight:600;background:#0f766e;color:#fff;width:100%}
+button.btn.blue{background:#1d4ed8}button.btn.green{background:#15803d}button.btn.red{background:#b91c1c}
+button.btn.light{background:#e2e8f0;color:#17212b}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:inherit}
+.inline{display:flex;gap:8px}.inline button{width:auto!important;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tap{cursor:pointer}.gap{margin-top:14px}
+h2{font-size:16px;margin:18px 0 8px}
+.bar{height:8px;background:#e2e8f0;border-radius:5px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:#0f766e}
+#lock{position:fixed;inset:0;background:#0f766e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10}
+#lock[hidden]{display:none}
+#dots{font-size:28px;letter-spacing:8px;height:36px}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+#pad button{height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.17);color:#fff;font-size:24px}
+#forgot{background:none;border:0;color:#fff;text-decoration:underline;font-size:14px}
+</style>
+</head>
+<body>
+<div id="lock">
+  <h2 id="lockTitle">Enter PIN</h2>
+  <div id="dots"></div>
+  <div id="pad"></div>
+  <button id="forgot">Forgot PIN?</button>
+</div>
+<div id="app" hidden>
+  <header><button id="back">&#8592;</button><h1 id="title"></h1><button id="nav1">Reports</button><button id="nav2">Settings</button></header>
+  <main id="main"></main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
